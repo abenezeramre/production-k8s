@@ -1,0 +1,14 @@
+ingress:
+  enabled: true
+  className: "nginx" # match your IngressClass name (nginx, traefik, etc.)
+  annotations:
+    cert-manager.io/cluster-issuer: "letsencrypt-prod" # your ClusterIssuer's name
+  hosts:
+    - host: demo.expedientai.tech
+      paths:
+        - path: /
+          pathType: ImplementationSpecific
+  tls:
+    - secretName: podinfo-tls
+      hosts:
+        - demo.expedientai.tech
